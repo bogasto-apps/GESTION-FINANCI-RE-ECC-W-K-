@@ -1,53 +1,31 @@
-const CACHE_NAME = "ecc-weke-centre-v3";
-const FILES_TO_CACHE = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
-];
+// SW - ECC WEKE CENTRE - Version 3 - Force la suppression de l'ancien cache
+var CACHE_NAME = 'ecc-weke-v3-cache-cache-efface';
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(FILES_TO_CACHE);
-    })
-  );
+self.addEventListener('install', function(e){
   self.skipWaiting();
-});
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
+  e.waitUntil(
+    caches.keys().then(function(noms){
+      return Promise.all(noms.map(function(nom){
+        return caches.delete(nom);
+      }));
     })
   );
-  self.clients.claim();
 });
 
-self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== "basic") {
-          return response;
+self.addEventListener('activate', function(e){
+  e.waitUntil(
+    caches.keys().then(function(noms){
+      return Promise.all(noms.map(function(nom){
+        if(nom !== CACHE_NAME){
+          return caches.delete(nom);
         }
-        const responseToCache = response.clone();
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseToCache);
-        });
-        return response;
-      }).catch(() => {
-        return caches.match("./index.html");
-      });
-    })
+      }));
+    }).then(function(){ return self.clients.claim(); })
   );
+});
+
+self.addEventListener('fetch', function(e){
+  // On ne garde RIEN en cache, on va toujours chercher le nouveau fichier
+  // Ça évite que l'ancien mot de passe revienne
+  e.respondWith(fetch(e.request));
 });
