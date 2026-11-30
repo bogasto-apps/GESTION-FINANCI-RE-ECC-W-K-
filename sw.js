@@ -1,4 +1,4 @@
-const CACHE_NAME = "ecc-weke-centre-v1";
+const CACHE_NAME = "ecc-weke-centre-v3";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
