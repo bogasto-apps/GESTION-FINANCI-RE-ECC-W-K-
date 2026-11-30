@@ -1,12 +1,30 @@
 {
   "name": "GESTION FINANCIÈRE ECC WÈKÈ CENTRE",
-  "short_name": "ECC WEKE",
+  "short_name": "ECC WÈKÈ CENTRE",
+  "description": "Gestion Financière - ECC WÈKÈ CENTRE - Paroisse",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#ede9fe",
+  "background_color": "#7c3aed",
   "theme_color": "#7c3aed",
+  "orientation": "portrait",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
